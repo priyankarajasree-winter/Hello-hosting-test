@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sample site report</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f1ea; color: #1f2a33; line-height: 1.5; }
+    main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    p { margin: 0 0 16px; }
+    img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; background: #fff; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e0dacd; }
+    th { width: 42%; font-weight: 600; }
+    #check { padding: 12px 14px; background: #fff; border: 1px solid #cfc7b6; border-radius: 8px; }
+    #check.ok { background: #e4f2e7; border-color: #7fb58b; }
+    #check.bad { background: #fbe6e2; border-color: #d58a7d; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Palm View Residences</h1>
+  <p>Daily site report. All data here is made up.</p>
+  <img id="photo" src="site-photo.jpg" width="1200" height="900" alt="Drawing of a tower under construction with a crane and two workers">
+  <table>
+    <tr><th>People on site</th><td>64</td></tr>
+    <tr><th>Weather</th><td>Sunny, 27 °C</td></tr>
+    <tr><th>Work done</th><td>Blockwork, level 5</td></tr>
+    <tr><th>Progress</th><td>55%</td></tr>
+  </table>
+  <p id="check" role="status">Checking the connection…</p>
+</main>
+<script>
+  // Shows on the phone itself whether the page and the photo arrived, and how long it took
+  const box = document.getElementById("check"), photo = document.getElementById("photo");
+  function show(ok) {
+    const seconds = (performance.now() / 1000).toFixed(1);
+    box.className = ok ? "ok" : "bad";
+    box.textContent = ok
+      ? `It works: the page and photo loaded in ${seconds} seconds, at ${new Date().toLocaleString("en-GB")}.`
+      : "The page opened, but the photo did not load. Check the signal and refresh.";
+  }
+  if (photo.complete) show(photo.naturalWidth > 0);
+  else { photo.onload = () => show(true); photo.onerror = () => show(false); }
+</script>
+</body>
+</html>
